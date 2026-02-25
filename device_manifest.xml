@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<manifest>
+
+<remote name="sapphire-playground" fetch="https://github.com/sapphire-sm6225ad" />
+<remote name="ozturkmutlu65" fetch="https://github.com/ozturkmutlu65" />
+<remote name="sapphire-sm6225" fetch="https://github.com/sapphire-sm6225" />
+<remote name="Pong-Development" fetch="https://github.com/Pong-Development" />
+
+<!-- Device Sources -->
+<project name="android_device_xiaomi_sapphire" path="device/xiaomi/sapphire" remote="sapphire-playground" revision="bq2" />
+<project name="android_vendor_xiaomi_sapphire" path="vendor/xiaomi/sapphire" remote="sapphire-playground" revision="bq2" />
+
+
+<!-- LOS Hardware Stuff -->
+<project name="android_hardware_xiaomi" path="hardware/xiaomi" remote="ozturkmutlu65" revision="lineage-23.0" />
+<remove-project path="hardware/qcom-caf/common" />
+<project path="hardware/qcom-caf/common" name="android_hardware_qcom-caf_common" groups="qcom" remote="sapphire-sm6225" revision="lineage-23.0" >
+    <!-- add guard for AOSP hardware/qcom dir -->
+    <linkfile src="os_pickup_aosp.mk" dest="hardware/qcom/Android.mk" />
+    <!-- add guards for CAF repositories -->
+    <linkfile src="os_pickup_sepolicy_vndr.mk" dest="device/qcom/sepolicy_vndr/SEPolicy.mk" />
+    <linkfile src="os_pickup_qssi.bp" dest="hardware/qcom-caf/msm8953/Android.bp" />
+    <linkfile src="os_pickup.mk" dest="hardware/qcom-caf/msm8953/Android.mk" />
+    <linkfile src="os_pickup.bp" dest="hardware/qcom-caf/msm8996/Android.bp" />
+    <linkfile src="os_pickup.mk" dest="hardware/qcom-caf/msm8996/Android.mk" />
+    <linkfile src="os_pickup.bp" dest="hardware/qcom-caf/msm8998/Android.bp" />
+    <linkfile src="os_pickup.mk" dest="hardware/qcom-caf/msm8998/Android.mk" />
+    <linkfile src="os_pickup_qssi.bp" dest="hardware/qcom-caf/sdm660/Android.bp" />
+    <linkfile src="os_pickup.mk" dest="hardware/qcom-caf/sdm660/Android.mk" />
+    <linkfile src="os_pickup_qssi.bp" dest="hardware/qcom-caf/sdm845/Android.bp" />
+    <linkfile src="os_pickup.mk" dest="hardware/qcom-caf/sdm845/Android.mk" />
+    <linkfile src="os_pickup_qssi.bp" dest="hardware/qcom-caf/sm8150/Android.bp" />
+    <linkfile src="os_pickup.mk" dest="hardware/qcom-caf/sm8150/Android.mk" />
+    <linkfile src="os_pickup_qssi.bp" dest="hardware/qcom-caf/sm8250/Android.bp" />
+    <linkfile src="os_pickup.mk" dest="hardware/qcom-caf/sm8250/Android.mk" />
+    <linkfile src="os_pickup_qssi.bp" dest="hardware/qcom-caf/sm8350/Android.bp" />
+    <linkfile src="os_pickup_audio-ar.mk" dest="hardware/qcom-caf/sm8450/audio/Android.mk" />
+    <linkfile src="os_pickup_qssi.bp" dest="hardware/qcom-caf/sm8450/Android.bp" />
+    <linkfile src="os_pickup_audio-ar.mk" dest="hardware/qcom-caf/sm8550/audio/Android.mk" />
+    <linkfile src="os_pickup_qssi.bp" dest="hardware/qcom-caf/sm8550/Android.bp" />
+    <linkfile src="os_pickup_audio-ar.mk" dest="hardware/qcom-caf/sm8650/audio/Android.mk" />
+    <linkfile src="os_pickup_qssi.bp" dest="hardware/qcom-caf/sm8650/Android.bp" />
+    <linkfile src="os_pickup.mk" dest="hardware/qcom-caf/sm8650/Android.mk" />
+    <linkfile src="os_pickup_audio-ar.mk" dest="hardware/qcom-caf/sm6225/audio/Android.mk" />
+    <linkfile src="os_pickup_qssi.bp" dest="hardware/qcom-caf/sm6225/Android.bp" />
+    <linkfile src="os_pickup.mk" dest="hardware/qcom-caf/sm6225/Android.mk" />
+  </project>
+<!-- SE-Policy Stuff -->
+<project name="device_qcom_sepolicy_vndr" path="device/qcom/sepolicy_vndr/sm6225" remote="ozturkmutlu65" revision="lineage-23.0-caf-sm6225" />
+
+
+<!-- HALS -->
+<project path="hardware/qcom-caf/sm6225/audio/agm" name="vendor_qcom_opensource_agm" remote="sapphire-sm6225" revision="lineage-22.2-caf-sm6225" />
+<project path="hardware/qcom-caf/sm6225/audio/pal" name="vendor_qcom_opensource_arpal-lx" remote="sapphire-sm6225" revision="lineage-22.0-caf-sm6225" />
+<project path="hardware/qcom-caf/sm6225/audio/primary-hal" name="android_hardware_qcom-caf_sm6225_audio_primary-hal" remote="sapphire-sm6225" revision="lineage-22.0-caf-sm6225" />
+<project path="hardware/qcom-caf/sm6225/dataipa" name="vendor_qcom_opensource_dataipa" remote="sapphire-sm6225" revision="lineage-22.0-caf-sm6225" />
+<project path="hardware/qcom-caf/sm6225/data-ipa-cfg-mgr" name="vendor_qcom_opensource_data-ipa-cfg-mgr" remote="sapphire-sm6225" revision="lineage-22.0-caf-sm6225" />
+<project path="hardware/qcom-caf/sm6225/display" name="hardware_qcom_display" remote="sapphire-sm6225" revision="lineage-22.0-caf-sm6225" />
+<project path="hardware/qcom-caf/sm6225/media" name="hardware_qcom_media" remote="sapphire-sm6225" revision="lineage-22.0-caf-sm6225" />
+<remove-project path="vendor/qcom/opensource/healthd-ext" />
+<project path="vendor/qcom/opensource/healthd-ext" name="android_vendor_qcom_opensource_healthd-ext" remote="sapphire-sm6225" revision="lineage-23.0" />
+<project path="hardware/dolby" name="hardware_dolby" remote="Pong-Development" revision="16" />
+    
+
+</manifest>
